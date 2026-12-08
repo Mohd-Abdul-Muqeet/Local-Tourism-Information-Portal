@@ -1,0 +1,10 @@
+import mongoose from 'mongoose';
+const { Schema, model } = mongoose;
+const ref = r => ({ type: Schema.Types.ObjectId, ref: r, required: true });
+const str = { type: String, required: true, trim: true };
+const t = { timestamps: true };
+export const User = model('User', new Schema({ name: str, email: { ...str, unique: true, lowercase: true }, password: { ...str, select: false }, role: { type: String, default: 'user' } }, t));
+export const Destination = model('Destination', new Schema({ name: str, description: str, category: str, location: str, images: [String], openingHours: String, entryFee: String, latitude: Number, longitude: Number }, t));
+const fav = new Schema({ userId: ref('User'), destinationId: ref('Destination') }, t);
+fav.index({ userId: 1, destinationId: 1 }, { unique: true });
+export const Favorite = model('Favorite', fav);

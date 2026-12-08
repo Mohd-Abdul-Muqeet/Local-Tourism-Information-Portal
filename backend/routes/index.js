@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/index.js';
+import { protect as p, wrap as w } from '../middleware/auth.js';
+const r = Router();
+r.post('/auth/register', w(c.register));
+r.post('/auth/login', w(c.login));
+r.get('/destinations', w(c.list));
+r.get('/destinations/:id', w(c.one));
+r.route('/favorites').get(p, w(c.favorites.list)).post(p, w(c.favorites.add));
+r.delete('/favorites/:id', p, w(c.favorites.remove));
+export default r;
